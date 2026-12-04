@@ -12,3 +12,12 @@ app.config['UPLOAD_FOLDER'] = os.path.join(
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-only-insecure-key')
 
 bcrypt = Bcrypt(app)
+
+# Shop, blog, policy pages and member features still live on the Wix site.
+# Change this if the Wix site moves (e.g. to a subdomain).
+app.config['WIX_URL'] = os.environ.get('WIX_URL', 'https://www.studiozcreative.co')
+
+
+@app.context_processor
+def inject_wix_url():
+    return {'wix': app.config['WIX_URL']}

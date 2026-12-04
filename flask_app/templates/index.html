@@ -3,114 +3,221 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUDIO Z</title>
+    <title>STUDIO Z | studio</title>
+    <meta name="description" content="STUDIO Z is an art & design studio that creates art products and independent animated films with greater purpose.">
     <link rel="icon" type="image/webp" href="{{ url_for('static', filename='icon/stzfavi.webp') }}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
-    <script src="https://kit.fontawesome.com/e2b2bf89be.js" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="preload" href="{{ url_for('static', filename='fnt/REDFIVE.woff') }}" as="font" type="font/woff" crossorigin>
     <link href="{{ url_for('static', filename='css/fonts.css') }}" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/animations.css') }}" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/stylesheet.css') }}" rel="stylesheet">
-    <script src="{{ url_for('static', filename='js/mobile-fade.js') }}"></script>
+    <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
 </head>
 
 <body>
-    <nav class="navbar align-items-center justify-content-between navbar-expand-lg bg-body-tertiary d-flex boxbox">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
-                <div class="d-flex flex-fill navbar-brand flex-end">
-                        <a href="https://studio-z.media">
-                            <img src="{{ url_for('static', filename='icon/stzfavi.webp') }}" alt="Studio Z logo" class="mx-1" style="max-height: 50px; max-width: 50px;">
-                        </a>
-                        <h1 class="redfive pt-2" style="margin-top: 10px; font-size: 1em;"> Studio Z</h1>
-                </div>
-                <div class="flex-fill m-0">
-                    <ul class="navbar-nav me-auto mb-lg-0 justify-content-center text-center">
-                        <li class="nav-item">
-                            <a class="nav-link opensans text-smoke-light" aria-current="page" href="#">HOME</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link opensans text-smoke-light" href="#">WORKS</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link opensans text-smoke-light" href="#">ABOUT</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link opensans text-smoke-light" href="#">CONTACT</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link opensans text-smoke-light disabled" href="#" aria-disabled="true">LOGIN</a>
-                        </li>
-                    </ul>
-                </div>
-                <!-- </div> -->
-                <div class="flex-fill justify-content-end">
-                    <ul class="navbar-nav mb-lg-0 justify-content-end text-left d-flex" style="flex-direction: row;">
-                        <li class="nav-item me-2">
-                            <a class="nav-link opensans text-smoke-light" href="https://discord.com/invite/yBWHvqhr8T" aria-label="Discord">
-                                <i class="fa-brands fa-discord"></i>
-                            </a>
-                        </li>
-                        <li class="nav-item me-2">
-                            <a class="nav-link opensans  text-smoke-light" href="https://www.instagram.com/studiozcreative" aria-label="Instagram">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                        </li>
-                        <li class="nav-item me-2">
-                            <a class="nav-link opensans  text-smoke-light" href="https://www.tiktok.com/@studioz.tv" aria-label="TikTok">
-                                <i class="fa-brands fa-tiktok"></i>
-                            </a>
-                        </li>
-                        <li class="nav-item me-2">
-                            <a class="nav-link opensans  text-smoke-light" href="https://x.com/studioztv" aria-label="X">
-                                <i class="fa-brands fa-x-twitter"></i>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link opensans  text-smoke-light" href="https://www.facebook.com/people/Studio-Z/61561553707428/" aria-label="Facebook">
-                                <i class="fa-brands fa-facebook"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+    <!-- Header: floating pill over the hero -->
+    <header class="site-header">
+        <div class="header-pill">
+            <a class="brand" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='svg/logo-dots.svg') }}" alt="" class="brand-mark">
+                <span class="brand-name">STUDIO Z</span>
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <a href="{{ url_for('index') }}" class="is-current" aria-current="page">home</a>
+                <a href="{{ wix }}/category/all-products">shop</a>
+                <a href="{{ wix }}/blog">blog</a>
+                <a href="{{ wix }}/blank-1">samples</a>
+            </nav>
+            <div class="header-tools">
+                <a class="login" href="{{ wix }}/category/all-products">log in</a>
+                <a class="wishlist" href="{{ wix }}/category/all-products" aria-label="Wish list">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.4.4.4-.4a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"/></svg>
+                </a>
+                <form class="search" action="{{ wix }}/search" method="get" role="search">
+                    <label class="visually-hidden" for="search-q">Search</label>
+                    <input id="search-q" name="q" type="search" placeholder="Search">
+                    <button type="submit" aria-label="Search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                    </button>
+                </form>
+                <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- -->
-    <!-- <script src="js/typewriter.js"></script> -->
-    <div class="d-flex bg-mustard justify-content-center align-items-center boxbox my-4 p-4">
-        <!-- <h1 id="typewriter" class="redfive text-smoke clamp cursor typewriter-animation">CREATE WITH PURPOSE.</h1> -->
-        <div class="switch-container mobile-hide">
-            <h1 class="redfive text-smoke clamp cursor">CREATE</h1>
-            &nbsp;
-            <h1 class="redfive text-smoke clamp cursor">WITH</h1>
-            <section class="px-2" style="overflow: hidden; height: 60px;">
-                <div class="switch-animation first redfive clamp"><div class="px-2">PURPOSE.</div></div>
-                <div class="switch-animation second redfive clamp"><div class="px-2">MEANING.</div></div>
-                <div class="switch-animation third redfive clamp"><div class="px-2">TRUTH.</div></div>
-                <div class="switch-animation fourth redfive clamp"><div class="px-2">LOVE.</div></div>
-            </section>
+    <!-- Mobile menu panel -->
+    <div class="menu-backdrop" hidden></div>
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+        <div class="mobile-menu-top">
+            <a class="brand" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='svg/logo-dots.svg') }}" alt="" class="brand-mark">
+                <span class="brand-name">STUDIO Z</span>
+            </a>
+            <button class="menu-close" type="button" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
         </div>
-        <h1 class="redfive text-smoke clamp cursor text-center mobile-show">CREATE WITH <span id="cycleElement" class="text-cherry">PURPOSE.</span></h1>
+        <a class="mobile-login" href="{{ wix }}/category/all-products">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="9.5" r="4" fill="#fff"/><path d="M5 19.5a8 8 0 0 1 14 0" fill="#fff"/></svg>
+            log in
+        </a>
+        <nav class="mobile-nav" aria-label="Mobile">
+            <a href="{{ url_for('index') }}" class="is-current" aria-current="page">home</a>
+            <a href="{{ wix }}/category/all-products">shop</a>
+            <a href="#about">about</a>
+            <a href="{{ wix }}/blog">blog</a>
+            <a href="{{ wix }}/category/all-products">wish list</a>
+        </nav>
     </div>
-    <div class="d-flex bg-white justify-content-center text-center align-items-center rounded-4 my-4 p-4 boxbox">
 
-        <p class="p-4">Welcome to STUDIO Z, a creative art & media team that aims to bring back meaningful storytelling by way of 2D animation principles.</p>
-    
-    </div>
-    <script src="{{ url_for('static', filename='js/tooltips.js') }}"></script>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-card">
+                <img class="hero-img" src="{{ url_for('static', filename='img/hero.webp') }}" alt="" fetchpriority="high">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="c-red">Design.</span>
+                        <span class="c-green">Illustrate.</span>
+                        <span class="c-blue">Create.</span>
+                    </h1>
+                    <h2 class="hero-sub">An art &amp; design studio that creates with greater purpose.</h2>
+                    <a class="btn-outline" href="{{ wix }}/category/all-products">shop now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is Studio Z? -->
+        <section class="about" id="about">
+            <div class="parallax mascot-wink" data-speed="0.275" data-offset="-5" data-min="-80" data-max="160">
+                <img src="{{ url_for('static', filename='img/mascot-wink.webp') }}" alt="" loading="lazy">
+            </div>
+            <h2 class="display-title about-title">What is Studio Z?</h2>
+            <div class="cards">
+                <article class="card card-red" data-tilt>
+                    <svg class="card-icon" viewBox="0 0 44 67" aria-hidden="true">
+                        <path d="M11.6 33.6 32.4 11.6M11.6 33.6 32.4 55" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="32.4" cy="11.6" r="11.6"/><circle cx="11.6" cy="33.6" r="11.6"/><circle cx="32.4" cy="55" r="11.6"/>
+                    </svg>
+                    <h3>About</h3>
+                    <p>STUDIO Z is a creative art studio that creates art products and independent animated films. The studio was formed from the dream of recreating an era where hand-drawn films were created with passion and masterful storytelling.</p>
+                </article>
+                <article class="card card-blue" data-tilt>
+                    <svg class="card-icon" viewBox="0 0 24 60" aria-hidden="true">
+                        <circle cx="12" cy="11.6" r="11.6"/><circle cx="12" cy="48" r="11.6"/>
+                        <path d="M12 11.6C5 21 5 38 12 48 19 38 19 21 12 11.6Z"/>
+                    </svg>
+                    <h3>Mission</h3>
+                    <p>We are a faith-based team who strive to invoke serious thoughts and share stories that tell the gospels in new ways. Through bright colors and inspiring storytelling, we strive to challenge the stereotypes associated with Christian animated films.</p>
+                </article>
+                <article class="card card-yellow" data-tilt>
+                    <svg class="card-icon" viewBox="0 0 62 62" aria-hidden="true">
+                        <path d="M11.6 11.6 50.4 50.4M50.4 11.6 11.6 50.4" stroke-width="12" stroke-linecap="round"/>
+                        <circle cx="11.6" cy="11.6" r="11.6"/><circle cx="50.4" cy="11.6" r="11.6"/><circle cx="11.6" cy="50.4" r="11.6"/><circle cx="50.4" cy="50.4" r="11.6"/>
+                    </svg>
+                    <h3>Works</h3>
+                    <p>We are currently in the start-up phase and looking to onboard! Keep tabs on our news posts or subscribe to our newsletter for more updates. Films are coming very soon. Meanwhile, reach out to <a href="mailto:team@studiozcreative.co?subject=Inquiry%20For%20STUDIO%20Z">team@studiozcreative.co</a> for inquiries or shop our promo merch!</p>
+                </article>
+            </div>
+            <div class="parallax mascot-cheer" data-speed="0.17" data-offset="2" data-min="-90" data-max="80">
+                <img src="{{ url_for('static', filename='img/mascot-cheer.webp') }}" alt="" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="team">
+            <h2 class="display-title">Team Members</h2>
+            <div class="member">
+                <img class="member-photo" src="{{ url_for('static', filename='img/team-sarah.webp') }}" alt="Sarah Flynn" loading="lazy">
+                <div class="member-text">
+                    <h3 class="member-name">Sarah Flynn</h3>
+                    <p class="member-role">Founder</p>
+                    <p>After finding footing as a painter, Sarah earned top placements in YCASE (York College of Pennsylvania) regional showcase competitions from 2017-2019. Later on, she stepped away from the social media grind to launch STUDIO Z Creative Works, turning her lifelong passion for storytelling &amp; animation into a bold business venture.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- News -->
+        <section class="news">
+            <h2 class="display-title">NEWS</h2>
+            <div class="posts">
+                <a class="post" href="{{ wix }}/post/studio-z-coming-to-dover-pa-for-the-first-ever-fairy-spa-day-festival">
+                    <img src="{{ url_for('static', filename='img/news-fairy-spa.webp') }}" alt="STUDIO Z Coming to Dover, PA for the first-ever Fairy Spa Day Festival flyer" loading="lazy">
+                    <div class="post-body">
+                        <h3>STUDIO Z Coming to Dover, PA for the first-ever Fairy Spa Day Festival!</h3>
+                        <p>STUDIO Z will be attending the Fairie Spa Day Festival in Dover, PA and providing face-painting for children and adults alike! Come join...</p>
+                    </div>
+                </a>
+                <a class="post" href="{{ wix }}/post/welcome-to-the-studio-site-launch-july-2025">
+                    <img src="{{ url_for('static', filename='img/news-wormwood.webp') }}" alt="Wormwood Character Sheet" loading="lazy">
+                    <div class="post-body">
+                        <h3>Welcome to the Studio! Site Launch July 2025</h3>
+                        <p>We’re excited to announce the launch of STUDIO Z's full site! This is a new chapter for the studio, paving the way for new connections...</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-links">
+                <div>
+                    <p class="footer-heading">shop</p>
+                    <a href="{{ url_for('index') }}">home</a>
+                    <a href="#about">about</a>
+                    <a href="{{ wix }}/category/all-products">shop</a>
+                    <a href="{{ wix }}/blog">blog</a>
+                </div>
+                <div>
+                    <p class="footer-heading">policy</p>
+                    <a href="{{ wix }}/terms-and-conditions">terms &amp; conditions</a>
+                    <a href="{{ wix }}/privacy-policy">privacy policy</a>
+                    <a href="{{ wix }}/refund-policy">refund policy</a>
+                    <a href="{{ wix }}/shipping-policy">shipping policy</a>
+                    <a href="{{ wix }}/accessibility-statement">accessibility statement</a>
+                </div>
+                <div>
+                    <p class="footer-heading">contact</p>
+                    <a href="mailto:team@studiozcreative.com">team@studiozcreative.com</a>
+                    <p>(+1) 223-221-2741</p>
+                </div>
+            </div>
+
+            <form class="newsletter" data-mailto="team@studiozcreative.com" novalidate>
+                <h2>subscribe to our newsletter</h2>
+                <p class="newsletter-sub">be the first to know about our hottest discounts</p>
+                <label for="nl-email">Email <span aria-hidden="true">*</span></label>
+                <input id="nl-email" name="email" type="email" placeholder="your email" required autocomplete="email">
+                <div class="newsletter-row">
+                    <label class="checkbox">
+                        <input type="checkbox" name="consent" required>
+                        <span>Yes, subscribe me to your newsletter. <span aria-hidden="true">*</span></span>
+                    </label>
+                    <button type="submit">subscribe</button>
+                </div>
+                <p class="form-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="footer-logo">
+                <span>STUDIO</span>
+                <img src="{{ url_for('static', filename='svg/logo-dots-z.svg') }}" alt="STUDIO Z">
+            </div>
+
+            <div class="footer-meta">
+                <div class="socials">
+                    <a href="https://www.instagram.com/studiozcreative" class="social ig" aria-label="Instagram"></a>
+                    <a href="https://facebook.com/61561553707428" class="social fb" aria-label="Facebook"></a>
+                    <a href="https://www.tiktok.com/@studioz.tv" class="social tt" aria-label="TikTok"></a>
+                </div>
+                <p>STUDIO Z Creative Works LLC</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

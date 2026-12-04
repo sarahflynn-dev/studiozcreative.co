@@ -11,6 +11,14 @@ python app.py
 In production (DreamHost/Passenger), `passenger_wsgi.py` loads `app` from `app.py`.
 Set `SECRET_KEY`, `DB_HOST`, `DB_USER` and `DB_PASSWORD` as environment variables on the server.
 
+## Home page
+
+`flask_app/templates/index.html` (with `static/css/site.css` and `static/js/site.js`)
+recreates the studiozcreative.co Wix home page. Shop, blog, samples, policy pages
+and log-in still live on Wix; their links use the `WIX_URL` setting
+(default `https://www.studiozcreative.co`). Change it if the Wix site moves,
+e.g. when this site takes over the main domain.
+
 ## GitHub Pages
 
 GitHub Pages only serves static files, so `freeze.py` renders the Flask routes to
