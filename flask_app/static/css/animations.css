@@ -20,7 +20,7 @@
 
 @keyframes fadein {
     0% {
-        opacity: 100;
+        opacity: 1;
     }
 
     100% {
@@ -29,9 +29,8 @@
 }
 
 .opacityFadeIn {
-    opacity: 100%;
-    animation: fadein .3s 1;
     opacity: 50%;
+    animation: fadein .3s 1;
 }
 
 
@@ -45,12 +44,13 @@
     }
 }
 
-*/ .opacityFadeOut {
+.opacityFadeOut {
     opacity: 50%;
     animation: fadeout .3s 1;
 }
 
-/* #typewriter-text {
+/* Typewriter effect (currently unused)
+ #typewriter-text {
     white-space: nowrap;
     font-family: monospace;
 font-size: 2em;
@@ -68,9 +68,9 @@ font-size: 2em;
 .cursor{
     position: relative;
     width: 24em;
-    /* margin: 0 auto; */
-/* font-size: 30px; */
-/* transform: translateY(-50%);
+    margin: 0 auto;
+font-size: 30px;
+transform: translateY(-50%);
     border-right: 4px solid rgba(0, 0, 0, 0.75);
     text-align: center;
     white-space: nowrap;
@@ -94,8 +94,7 @@ font-size: 2em;
   from { border-right-color: rgba(0, 0, 0, 1); }
   to { border-right-color: transparent; }
 }
-
- */
+*/
 
 .switch-animation {
     height: 100px;
