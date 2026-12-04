@@ -5,7 +5,7 @@
     --color-quaternary: #d5dd05;
     --color-quinary: #060211;
     --color-senary: #9B9CA8;
-    --ff: "Harabara", "opensans", sans-serif;
+    --ff: "Harabara", "OpenSans", sans-serif;
     --h1: bold 70px/60px var(--ff);
     --h2: bold 36px/48px var(--ff);
     --h3: bold 24px/36px var(--ff);
@@ -161,7 +161,7 @@ ul {
             transparent 90%,
             #000);
     inset: 0;
-    pointer-event: none;
+    pointer-events: none;
 }
 
 @keyframes loop {
@@ -187,7 +187,7 @@ ul {
     box-shadow:
         0 0.1rem 0.2rem #00000033,
         0 0.1rem 0.5rem #0000004d,
-        0 0.2rem 01.5rem #00000066,
+        0 0.2rem 1.5rem #00000066;
 }
 
 .fade-in-section {
@@ -215,12 +215,10 @@ ul {
 }
 
 body {
-    margin: 2rem;
     width: 90%;
     margin: 20px auto;
     max-width: 1080px;
-    background-color: var(--colorbody);
-    color: var(--colorp);
+    color: var(--color-quinary);
     background-image: url(../img/alpha-pat.webp);
 }
 
@@ -234,7 +232,7 @@ p {
     font: var(--p);
 }
 
-nav-link {
+.nav-link {
     letter-spacing: 3px;
 }
 

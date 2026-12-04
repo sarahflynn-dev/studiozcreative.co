@@ -1,13 +1,5 @@
 from flask_app import app
-from flask import Flask
-from flask import render_template, redirect, session
-from flask_app.controllers import users, comments, likes
+from flask_app.controllers import users, comments, likes  # noqa: F401  (registers routes)
 
-if __name__=="__main__":
+if __name__ == "__main__":
     app.run(debug=True)
-    
-app = Flask(__name__)
-
-# @app.route('/')
-# def home():
-#     return 'Hello from Flask on DreamHost!'
